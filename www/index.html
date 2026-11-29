@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JARVIS — Samsung Personal AI</title>
+  <style>
+    :root {
+      --bg: #070b12;
+      --card: #111827;
+      --border: #1f2937;
+      --accent: #38bdf8;
+      --accent2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+    .header {
+      background: linear-gradient(135deg, #0f172a, #172554);
+      border: 1px solid #1e3a8a;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .header h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      color: var(--accent);
+    }
+    .meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: var(--accent);
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    input, select, textarea, button {
+      width: 100%;
+      padding: 11px;
+      margin-top: 6px;
+      border-radius: 10px;
+      border: 1px solid #374151;
+      font-size: 14px;
+    }
+    input, select, textarea {
+      background: #090d16;
+      color: var(--text);
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .row { display: flex; gap: 8px; }
+    .row > * { flex: 1; }
+    button {
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent2); color: #041309; }
+    .btn-blue { background: var(--accent); color: #05131c; }
+    .btn-warn { background: var(--warn); color: #1a1000; }
+    .pill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .chip {
+      background: #0b1220;
+      border: 1px solid #24324a;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    #output {
+      background: #06090f;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 12px;
+      min-height: 120px;
+      white-space: pre-wrap;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .note {
+      font-size: 12px;
+      color: var(--warn);
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>JARVIS — Samsung Personal AI</h1>
+    <div class="meta">ऑपरेटर: Shubham (Boss) | डिव्हाइस: Samsung Galaxy S25 Ultra</div>
+  </div>
+
+  <div class="card">
+    <h2>1. Gemini API की, भाषा व सुरक्षा सेटिंग्ज</h2>
+    <label for="apiKey">Gemini API Key (फक्त स्थानिक फोन स्टोरेजमध्ये राहते)</label>
+    <input id="apiKey" type="password" placeholder="AIza... API Key इथे टाका" />
+
+    <div class="row">
+      <div>
+        <label for="lang">प्रतिसाद भाषा</label>
+        <select id="lang">
+          <option value="Marathi" selected>मराठी (Boss)</option>
+          <option value="Hindi">हिंदी (Boss)</option>
+          <option value="English">English (Boss)</option>
+        </select>
+      </div>
+      <div>
+        <label for="mode">कार्य मोड</label>
+        <select id="mode">
+          <option value="COMMAND_ONLY" selected>फक्त कमांडनुसार (Command-Only)</option>
+          <option value="LEGAL_BNS_BNSS">कायदेशीर (BNS / BNSS & BNC / Arms Act / HR)</option>
+          <option value="SENDER_SECURITY">सेंडर पडताळणी व अँटी-हॅकिंग</option>
+          <option value="HANDS_FREE_LOCK">लॉक-स्क्रीन / हँड्स-फ्री व्हॉइस</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="knoxMode">Knox / ऑफलाइन स्थिती</label>
+        <select id="knoxMode">
+          <option value="KNOX_SHIELD_ACTIVE" selected>Knox Shield सक्रिय</option>
+          <option value="OFFLINE_LOCAL_ONLY">ऑफलाइन / स्थानिक मोड</option>
+          <option value="STANDARD_ONLINE">ऑनलाइन पडताळणी मोड</option>
+        </select>
+      </div>
+      <div>
+        <label for="handsFree">हँड्स-फ्री / लॉक-स्क्रीन नियम</label>
+        <select id="handsFree">
+          <option value="STRICT_NO_BACKGROUND_CLAIM" selected>स्पष्ट मर्यादांसह व्हॉइस</option>
+          <option value="ACTIVE_SESSION_VOICE">सक्रिय सत्रात व्हॉइस</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <button class="btn-primary" onclick="saveSettings()">सेटिंग्ज सेव्ह करा</button>
+      <button class="btn-blue" onclick="startVoice()">माइक / व्हॉइस सुरू करा</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. कमांड / मेसेज तपासणी कन्सोल</h2>
+    <label for="senderInfo">सेंडर / स्रोत (WhatsApp, SMS, Gmail पडताळणीसाठी)</label>
+    <input id="senderInfo" type="text" placeholder="उदा. WhatsApp / SMS / Gmail सेंडर, नंबर किंवा लिंक" />
+
+    <label for="cmdInput">कमांड किंवा प्रश्न</label>
+    <textarea id="cmdInput" placeholder="Boss, तुमची कमांड लिहा किंवा बोला..."></textarea>
+
+    <div class="row">
+      <button class="btn-primary" onclick="runJarvis()">JARVIS चालवा</button>
+      <button class="btn-warn" onclick="clearBox()">साफ करा</button>
+    </div>
+
+    <div class="pill-grid">
+      <div class="chip">WhatsApp / SMS / Gmail पडताळणी</div>
+      <div class="chip">BNS · BNSS/BNC · Arms Act · Human Rights</div>
+      <div class="chip">स्पष्ट, थेट व प्रामाणिक प्रतिसाद</div>
+      <div class="chip">Knox / ऑफलाइन व लॉक-स्क्रीन नोट</div>
+    </div>
+
+    <div class="note">
+      महत्त्वाची टीप: वेब/Capacitor अ‍ॅपमधून फोन लॉक असताना सतत बॅकग्राउंड व्हॉइस ऐकणे व WhatsApp/SMS/Gmail थेट वाचणे मर्यादित असते; त्यासाठी नेटिव्ह Android Foreground / Notification सर्व्हिस लागते.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. JARVIS प्रतिसाद</h2>
+    <div id="output">Boss, JARVIS तयार आहे. API Key सेव्ह करून कमांड द्या.</div>
+  </div>
+
+  <script>
+    const keyEl = document.getElementById("apiKey");
+    const langEl = document.getElementById("lang
